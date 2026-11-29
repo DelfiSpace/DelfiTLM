@@ -20,6 +20,16 @@ updates:
       # weekly can be used once the system is stable
       interval: "daily"
 
+  # Enable version updates for Docker for the proxy imge
+  - package-ecosystem: "docker"
+    # Look for a `Dockerfile` in the `root` directory
+    directory: "/proxy"
+    # Check for updates once a week
+    schedule:
+      # daily is good at the beginning, to converge quickly to a secure system
+      # weekly can be used once the system is stable
+      interval: "daily"
+
   # Enable version updates for Docker-Compose
   - package-ecosystem: "docker-compose"
     # Look for a `Dockerfile` in the `root` directory
