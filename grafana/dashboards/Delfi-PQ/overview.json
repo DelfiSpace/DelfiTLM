@@ -150,7 +150,7 @@
             "type": "influxdb",
             "uid": "3ap6QYRVz"
           },
-          "query": "query": "from(bucket: \"delfi_pq\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\" and r[\"_field\"] == \"processed\")\n  |> duplicate(column: \"application\", as: \"new_column\")\n  |> group(columns: [\"new_column\"])\n  |> count()\n",
+          "query": "from(bucket: \"delfi_pq\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\" and r[\"_field\"] == \"processed\")\n  |> duplicate(column: \"application\", as: \"new_column\")\n  |> group(columns: [\"new_column\"])\n  |> count()\n",
           "refId": "A"
         }
       ],
