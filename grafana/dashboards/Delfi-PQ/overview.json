@@ -283,7 +283,7 @@
             "type": "influxdb",
             "uid": "3ap6QYRVz"
           },
-          "query": "from(bucket: \"delfi_pq\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> group()  \n  |> last()\n  |> keep(columns: ["user"])",
+          "query": "from(bucket: \"delfi_pq\")\n    |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n    |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n    |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n    |> group()  \n    |> last()\n    |> keep(columns: ["user"])",
           "refId": "A"
         }
       ],
@@ -415,7 +415,7 @@
             "type": "influxdb",
             "uid": "3ap6QYRVz"
           },
-          "query": "from(bucket: \"delfi_pq\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> group()  \n  |> last()\n  |> keep(columns: ["application"])",
+          "query": "from(bucket: \"delfi_pq\")\n    |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n    |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n    |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n    |> group()  \n    |> last()\n    |> keep(columns: ["application"])",
           "refId": "A"
         }
       ],
