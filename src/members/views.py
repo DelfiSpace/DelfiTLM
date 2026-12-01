@@ -1,7 +1,7 @@
 """API request handling. Map requests to the corresponding HTMLs."""
 from http import HTTPStatus
 import json
-from django.http.response import JsonResponse
+from django.http.response import JsonResponse,HttpResponse, HttpResponseForbidden
 from django.utils import timezone
 from django.shortcuts import redirect, render
 from django.contrib import messages
@@ -318,3 +318,11 @@ def delete_account_request(request):
             status = HTTPStatus.BAD_REQUEST
 
     return render(request, "registration/delete_account_form.html", {'form': form}, status=status)
+
+def superuser_check_view(request):
+    if not request.user.is_authenticated or not request.user.is_superuser:
+        return HttpResponseForbidden("Forbidden")
+
+    request.session.modified = True  # Resets the session expiry timer
+    return HttpResponse("OK", status=200)
+
