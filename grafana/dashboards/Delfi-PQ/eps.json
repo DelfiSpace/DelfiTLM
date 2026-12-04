@@ -180,7 +180,7 @@
                     "min",
                     "max"
                   ],
-          "displayMode": "list",
+          "displayMode": "table",
           "placement": "bottom",
           "showLegend": true
         },
@@ -276,7 +276,7 @@
                     "min",
                     "max"
                   ],
-          "displayMode": "list",
+          "displayMode": "table",
           "placement": "bottom",
           "showLegend": true
         },
@@ -493,7 +493,7 @@
                     "min",
                     "max"
                   ],
-          "displayMode": "list",
+          "displayMode": "table",
           "placement": "bottom",
           "showLegend": true
         },
@@ -589,7 +589,7 @@
                     "min",
                     "max"
                   ],
-          "displayMode": "list",
+          "displayMode": "table",
           "placement": "bottom",
           "showLegend": true
         },
@@ -710,7 +710,7 @@
                     "min",
                     "max"
                   ],
-          "displayMode": "list",
+          "displayMode": "table",
           "placement": "bottom",
           "showLegend": true
         },
@@ -806,7 +806,7 @@
                     "min",
                     "max"
                   ],
-          "displayMode": "list",
+          "displayMode": "table",
           "placement": "bottom",
           "showLegend": true
         },
