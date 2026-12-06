@@ -52,7 +52,7 @@ def parse_satnogs(record: dict):
     """{"timestamp": "2022-01-14T02:08:02Z", "frame": "8EA4...", "observer": ..., "app_source": ...}
     -> (timestamp, None, frame, tags with the receiving station)"""
     timestamp = datetime.fromisoformat(record["timestamp"].replace("Z", "+00:00"))
-    tags = {"user": record.get("observer") or "satnogs", "application": record.get("app_source") or "satnogs"}
+    tags = {"user": record.get("observer") or "satnogs", "application": "satnogs"}
     return timestamp, None, record["frame"], tags
 
 
