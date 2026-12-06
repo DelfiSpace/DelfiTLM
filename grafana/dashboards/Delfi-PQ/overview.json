@@ -477,6 +477,43 @@
             "version": "13.3.2"
           }
         }
+      },
+      "panel-7": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "This panel provides a description of the available data sources.",
+          "id": 7,
+          "links": [],
+          "title": "Data Sources",
+          "vizConfig": {
+            "group": "text",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              },
+              "options": {
+                "code": {
+                  "language": "plaintext",
+                  "showLineNumbers": false,
+                  "showMiniMap": false
+                },
+                "content": "Frames displayed here have been aggregated from several data sources:\n- Delfi Space Lab ground station\n- SatNOGS network\n- von Storch Engineering pytrack\n",
+                "mode": "markdown"
+              }
+            },
+            "version": "13.3.2"
+          }
+        }
       }
     },
     "layout": {
@@ -559,6 +596,19 @@
               "width": 7,
               "x": 17,
               "y": 9
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-7"
+              },
+              "height": 5,
+              "width": 24,
+              "x": 0,
+              "y": 12
             }
           }
         ]
