@@ -1848,7 +1848,7 @@
                           "kind": "ElementReference",
                           "name": "panel-14"
                         },
-                        "height": 9,
+                        "height": 11,
                         "width": 24,
                         "x": 0,
                         "y": 0
@@ -1861,10 +1861,10 @@
                           "kind": "ElementReference",
                           "name": "panel-9"
                         },
-                        "height": 8,
+                        "height": 11,
                         "width": 24,
                         "x": 0,
-                        "y": 9
+                        "y": 11
                       }
                     },
                     {
@@ -1874,10 +1874,10 @@
                           "kind": "ElementReference",
                           "name": "panel-10"
                         },
-                        "height": 10,
+                        "height": 11,
                         "width": 24,
                         "x": 0,
-                        "y": 17
+                        "y": 22
                       }
                     },
                     {
@@ -1887,10 +1887,10 @@
                           "kind": "ElementReference",
                           "name": "panel-6"
                         },
-                        "height": 9,
+                        "height": 11,
                         "width": 12,
                         "x": 0,
-                        "y": 27
+                        "y": 33
                       }
                     },
                     {
@@ -1900,10 +1900,10 @@
                           "kind": "ElementReference",
                           "name": "panel-7"
                         },
-                        "height": 9,
+                        "height": 11,
                         "width": 12,
                         "x": 12,
-                        "y": 27
+                        "y": 33
                       }
                     },
                     {
@@ -1913,10 +1913,10 @@
                           "kind": "ElementReference",
                           "name": "panel-2"
                         },
-                        "height": 9,
+                        "height": 11,
                         "width": 12,
                         "x": 0,
-                        "y": 36
+                        "y": 44
                       }
                     },
                     {
@@ -1926,10 +1926,10 @@
                           "kind": "ElementReference",
                           "name": "panel-3"
                         },
-                        "height": 9,
+                        "height": 11,
                         "width": 12,
                         "x": 12,
-                        "y": 36
+                        "y": 44
                       }
                     }
                   ]
@@ -1966,7 +1966,7 @@
                           "kind": "ElementReference",
                           "name": "panel-25"
                         },
-                        "height": 14,
+                        "height": 16,
                         "width": 24,
                         "x": 0,
                         "y": 16
@@ -1982,7 +1982,7 @@
                         "height": 11,
                         "width": 24,
                         "x": 0,
-                        "y": 30
+                        "y": 32
                       }
                     },
                     {
@@ -1995,7 +1995,7 @@
                         "height": 10,
                         "width": 24,
                         "x": 0,
-                        "y": 41
+                        "y": 43
                       }
                     },
                     {
@@ -2008,7 +2008,7 @@
                         "height": 9,
                         "width": 24,
                         "x": 0,
-                        "y": 51
+                        "y": 53
                       }
                     }
                   ]
