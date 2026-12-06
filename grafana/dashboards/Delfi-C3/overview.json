@@ -507,7 +507,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "Frames displayed on this website have been aggregated from several data sources:\n- the [Delfi Space Lab](https://www.tudelft.nl/lr/organisatie/afdelingen/space-engineering/facilities/delfi-space-laboratory) ground station located in Delft, The Netherlands.\n- the [SatNOGS Database](https://db.satnogs.org/)\n- [von Storch Engineering](https://vonstorchengineering.com/) PyTrack\n\nAll data is public and freely downloadable under the [Creative Commons Attribution-ShareAlike 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/) (CC-BY-SA-4.0). ",
+                "content": "Frames displayed on this website have been aggregated from several data sources:\n- the [Delfi Space Lab](https://www.tudelft.nl/lr/organisatie/afdelingen/space-engineering/facilities/delfi-space-laboratory) ground station located in Delft, The Netherlands;\n- the [SatNOGS Database](https://db.satnogs.org/);\n- [von Storch Engineering](https://vonstorchengineering.com/) PyTrack.\n\nAll data is public and freely downloadable under the [Creative Commons Attribution-ShareAlike 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/) (CC-BY-SA-4.0). ",
                 "mode": "markdown"
               }
             },
