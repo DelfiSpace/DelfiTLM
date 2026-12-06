@@ -64,7 +64,7 @@ services:
         max-size: "10m" # file size
 
   grafana:
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.3.2-slim
     ports:
       - '3000:3000'
     volumes:
