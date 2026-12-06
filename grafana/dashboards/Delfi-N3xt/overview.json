@@ -489,7 +489,7 @@
               "transformations": []
             }
           },
-          "description": "This panel provides a description of the available data sources.",
+          "description": "",
           "id": 7,
           "links": [],
           "title": "Data Sources",
