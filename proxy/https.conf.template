@@ -45,6 +45,7 @@ server {
 
     # Proxy the pgadmin web GUI
     location /dbmanager/ {
+        auth_request        /is_admin;
         proxy_pass          http://pgadmin/;
         proxy_redirect      off;
         proxy_set_header    Host                    ${MY_HOST};
@@ -76,6 +77,7 @@ server {
     # proxy the influxDB web interface
     # From: https://github.com/influxdata/influxdb/issues/15721#issuecomment-1750302653
     location /influxdb/ {
+        auth_request          /is_admin;
         add_header            Expect-CT                     "enforce, max-age=21600" always;
         add_header            Permissions-Policy            "camera=(), fullscreen=(), geolocation=(), microphone=(), payment=(), usb=()" always;
         add_header            Referrer-Policy               "strict-origin" always;

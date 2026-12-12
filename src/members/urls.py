@@ -30,4 +30,5 @@ urlpatterns = [
     path('new-key/', views.get_new_key, name='get_new_key'),
 
     path('delete-account', views.delete_account_request, name='delete_account'),
+    path("is_admin", views.superuser_check_view, name="superuser_check"),
 ]
