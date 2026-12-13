@@ -30,5 +30,8 @@ urlpatterns = [
     path('new-key/', views.get_new_key, name='get_new_key'),
 
     path('delete-account', views.delete_account_request, name='delete_account'),
-    path("is_admin", views.superuser_check_view, name="superuser_check"),
+
+    # The internal folder can only be accessed by the NGINX reverse proxy
+    # use only for internal applications, like authentication
+    path("internal/is_admin", views.superuser_check_view, name="superuser_check"),
 ]
