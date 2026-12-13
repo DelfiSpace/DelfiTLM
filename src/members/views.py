@@ -320,9 +320,11 @@ def delete_account_request(request):
     return render(request, "registration/delete_account_form.html", {'form': form}, status=status)
 
 def superuser_check_view(request):
+    """Return 200 in case the administrator user is logged in or fail otherwise"""
     if not request.user.is_authenticated or not request.user.is_superuser:
         return HttpResponseForbidden("Forbidden")
 
     request.session.modified = True  # Resets the session expiry timer
     return HttpResponse("OK", status=200)
+
 
