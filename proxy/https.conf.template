@@ -26,11 +26,6 @@ server {
     ssl_session_cache shared:TLS:2m;
     ssl_buffer_size 4k;
 
-    # OCSP stapling
-    ssl_stapling on;
-    ssl_stapling_verify on;
-    resolver 1.1.1.1 1.0.0.1; # Cloudflare
-
     # Set HSTS to 365 days
     add_header Strict-Transport-Security 'max-age=31536000; includeSubDomains; preload' always;
 
