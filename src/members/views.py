@@ -326,4 +326,3 @@ def superuser_check_view(request):
 
     request.session.modified = True  # Resets the session expiry timer
     return HttpResponse("OK", status=200)
-
