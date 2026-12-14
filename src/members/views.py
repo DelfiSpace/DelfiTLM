@@ -325,4 +325,7 @@ def superuser_check_view(request):
         return HttpResponseForbidden("Forbidden")
 
     request.session.modified = True  # Resets the session expiry timer
-    return HttpResponse("OK", status=200)
+    response = HttpResponse(status=200)
+    # Use request.user.email or request.user.username
+    response["X-Forwarded-User"] = request.user.email or request.user.username
+    return response
