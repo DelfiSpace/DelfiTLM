@@ -72,6 +72,11 @@ server {
         proxy_set_header    X-Script-Name           /dbmanager;    
     }
 
+    # Redirect /dbmanager without trailing slash
+    location = /dbmanager {
+        return 301 /dbmanager/;
+    }
+
     location /grafana/ {
         proxy_set_header    X-Script-Name           /grafana;
         proxy_set_header    X-Scheme                ${DOLLAR}scheme;
@@ -130,5 +135,10 @@ server {
         sub_filter            '/health`'                     '/influxdb/health`';
         sub_filter_types      text/css text/javascript application/javascript application/json;
         sub_filter_once       off;
+    }
+
+    # Redirect /influxdb without trailing slash
+    location = /influxdb {
+        return 301 /influxdb/;
     }
 }
