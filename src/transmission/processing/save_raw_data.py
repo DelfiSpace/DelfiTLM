@@ -198,6 +198,9 @@ def process_frames(parsers: SatParsers, db: influxdb_api, frames: QuerySet, link
             # satellite found, add it to the processing list
             if satellite not in satellites_list:
                 satellites_list.append(satellite)
+        elif satellite is not None:
+            # valid frame that is already in influxdb (duplicate): processed, not invalid
+            frame_obj.invalid = False
         else:
             frame_obj.invalid = True
 
@@ -209,7 +212,8 @@ def process_frames(parsers: SatParsers, db: influxdb_api, frames: QuerySet, link
 def store_frame_to_influxdb(parsers: SatParsers, db: influxdb_api, timestamp: datetime, frame: dict,
                             link: str) -> tuple:
     """Try to store frame to influxdb.
-    Returns True if the frame was successfully stored, False otherwise."""
+    Returns (stored, satellite). stored is False if no parser recognises the frame (satellite is None)
+    or if the frame is already in influxdb (duplicate, satellite is known)."""
 
     satellite = get_satellite_from_frame(parsers, frame["frame"])
 
