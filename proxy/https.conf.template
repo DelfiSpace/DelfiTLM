@@ -84,14 +84,14 @@ server {
         auth_request        /internal/is_admin;
         
         # Capture X-Forwarded-User returned by Django's /internal/is_admin response
-        auth_request_set    ${DOLLAR}auth_user     ${DOLLAR}upstream_http_x_forwarded_user;
+        # auth_request_set    ${DOLLAR}auth_user     ${DOLLAR}upstream_http_x_forwarded_user;
 
         # Set-up the proxy
         proxy_pass          http://pgadmin/;
         proxy_redirect      off;
 
         # Overwrite any client-supplied X-Forwarded-User header with Django's verified user
-        proxy_set_header    X-Forwarded-User        ${DOLLAR}auth_user;
+        # proxy_set_header    X-Forwarded-User        ${DOLLAR}auth_user;
 
         proxy_set_header    Host                    ${MY_HOST};
         proxy_set_header    X-Scheme                ${DOLLAR}scheme;

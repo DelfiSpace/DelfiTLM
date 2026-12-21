@@ -326,6 +326,7 @@ def superuser_check_view(request):
 
     request.session.modified = True  # Resets the session expiry timer
     response = HttpResponse(status=200)
+    # in case we would want to handle SSO for PGAdmin
     # Use request.user.email or request.user.username
-    response["X-Forwarded-User"] = request.user.email or request.user.username
+    # response["X-Forwarded-User"] = request.user.email or request.user.username
     return response
