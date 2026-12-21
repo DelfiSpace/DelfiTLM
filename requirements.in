@@ -24,3 +24,5 @@ skyfield>=1.53
     # Python astronomy package
 uWSGI>=2.0.29
     # Python webserver
+tables>=3.10
+    # read the processed Delfi-C3 HDF5 telemetry (loadhdf5 command)
