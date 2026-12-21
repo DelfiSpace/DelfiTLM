@@ -175,6 +175,9 @@ if "CROWDSEC_LAPI" in os.environ:
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 # Sessions expires after a period of inactivity
 SESSION_COOKIE_AGE = 5 * 60
+# endure Django expects an SSL reverse proxy
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = True
 
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
