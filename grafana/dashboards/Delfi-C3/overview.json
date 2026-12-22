@@ -62,7 +62,7 @@
                 "mode": "markdown"
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -145,7 +145,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -167,7 +167,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> group()\n  |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n  |> count()"
+                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> pivot(rowKey:[\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")  \n  |> filter(fn: (r) => \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")   \n  |> filter(fn: (r) =>  \"${application}\" == \"All\" or r[\"application\"] == \"${application}\") \n  |> group()\n  |> aggregateWindow(every: v.windowPeriod, fn: count, column: \"processed\")"
                       },
                       "version": "v0"
                     },
@@ -217,7 +217,7 @@
                 "percentChangeColorMode": "standard",
                 "reduceOptions": {
                   "calcs": [
-                    "lastNotNull"
+                    "sum"
                   ],
                   "fields": "",
                   "values": false
@@ -227,7 +227,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -249,7 +249,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()"
+                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n  |> filter(fn: (r) =>  \"${application}\" == \"All\" or r[\"application\"] == \"${application}\") \n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()"
                       },
                       "version": "v0"
                     },
@@ -310,7 +310,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -332,7 +332,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()"
+                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n  |> filter(fn: (r) =>  \"${application}\" == \"All\" or r[\"application\"] == \"${application}\") \n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()"
                       },
                       "version": "v0"
                     },
@@ -394,7 +394,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -416,7 +416,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()"
+                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> filter(fn: (r) =>  \"${username}\" == \"All\" or r[\"user\"] == \"${username}\")\n  |> filter(fn: (r) =>  \"${application}\" == \"All\" or r[\"application\"] == \"${application}\") \n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()"
                       },
                       "version": "v0"
                     },
@@ -474,7 +474,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -507,11 +507,11 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "Frames displayed on this website have been aggregated from several data sources:\n- the [Delfi Space Lab](https://www.tudelft.nl/lr/organisatie/afdelingen/space-engineering/facilities/delfi-space-laboratory) ground station located in Delft, The Netherlands;\n- the [SatNOGS Database](https://db.satnogs.org/);\n- [von Storch Engineering](https://vonstorchengineering.com/) PyTrack.\n\nAll data is public and freely downloadable under the [Creative Commons Attribution-ShareAlike 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/) (CC-BY-SA-4.0). ",
+                "content": "Frames displayed on this website have been aggregated from several data sources:\n- the [Delfi Space Lab](https://www.tudelft.nl/lr/organisatie/afdelingen/space-engineering/facilities/delfi-space-laboratory) ground station located in Delft, The Netherlands;\n- the [SatNOGS Database](https://db.satnogs.org/);\n- [von Storch Engineering](https://vonstorchengineering.com/) PyTrack.\n\nAll data is public and freely downloadable under the [Creative Commons Attribution-ShareAlike 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/) (CC-BY-SA-4.0).<br>\nFor any question, please contact <a href=\"mailto:delfi@tudelft.nl\">delfi [at] tudelft.nl</a>. ",
                 "mode": "markdown"
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       }
@@ -677,7 +677,7 @@
         "kind": "QueryVariable",
         "spec": {
           "allValue": "All",
-          "allowCustomValue": true,
+          "allowCustomValue": false,
           "current": {
             "text": "All",
             "value": "$__all"
@@ -705,6 +705,40 @@
           "regexApplyTo": "value",
           "skipUrlSync": false,
           "sort": "alphabeticalAsc"
+        }
+      },
+      {
+        "kind": "QueryVariable",
+        "spec": {
+          "allValue": "All",
+          "allowCustomValue": false,
+          "current": {
+            "text": "All",
+            "value": "$__all"
+          },
+          "definition": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> keep(columns: [\"application\"])\n  |> group()\n  |> distinct(column: \"application\")",
+          "hide": "dontHide",
+          "includeAll": true,
+          "label": "Application",
+          "multi": false,
+          "name": "application",
+          "options": [],
+          "query": {
+            "datasource": {
+              "name": "3ap6QYRVz"
+            },
+            "group": "influxdb",
+            "kind": "DataQuery",
+            "spec": {
+              "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"_raw\")\n  |> filter(fn: (r) => r[\"_field\"] == \"processed\")\n  |> keep(columns: [\"application\"])\n  |> group()\n  |> distinct(column: \"application\")"
+            },
+            "version": "v0"
+          },
+          "refresh": "onDashboardLoad",
+          "regex": "",
+          "regexApplyTo": "value",
+          "skipUrlSync": false,
+          "sort": "disabled"
         }
       }
     ]
