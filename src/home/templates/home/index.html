@@ -92,8 +92,7 @@ justify-content: center;">
 	    <p class="card-text">Launch:<br>&nbsp;&nbsp;&nbsp;{% if delfi_next_launch is not None %}{{ delfi_next_launch|date:"M dS Y" }}{% else %}-{% endif %}</p>
 	    <p class="card-text">Last Reception:<br>&nbsp;&nbsp;&nbsp;{% if delfi_next_last_data is not None %}{{ delfi_next_last_data|date:"M dS Y H:i:s" }} UTC{% else %}-{% endif %}</p>
             <a class="btn btn-custom-primary" href="https://www.tudelft.nl/lr/delfi-space/delfi-n3xt" target="_blank">About</a>
-            <button class="btn btn-custom-primary" disabled>Dashboard</button>
-
+            <a class="btn btn-custom-primary" href="/grafana/d/Delfi-N3xt_Overview" target="_blank">Dashboard</a>
         </div>
       </div>
 
