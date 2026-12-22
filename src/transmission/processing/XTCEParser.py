@@ -119,7 +119,7 @@ class SatParsers:
     def __init__(self):
         self.parsers = {
             "delfi_pq": XTCEParser("delfipq/Delfi-PQ.xml", "Radio"),
-            #"delfi_next": None,
+            #"delfi_n3xt": None,
             "delfi_c3": XTCEParser("delfic3/Delfi-C3.xml", "TLM"),
             #"da_vinci": None
         }
