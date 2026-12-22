@@ -88,7 +88,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "linear",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -124,10 +124,13 @@
               },
               "options": {
                 "legend": {
-                  "calcs": [],
-                  "displayMode": "list",
+                  "calcs": [
+                    "min",
+                    "max"
+                  ],
+                  "displayMode": "table",
                   "placement": "bottom",
-                  "showLegend": false
+                  "showLegend": true
                 },
                 "tooltip": {
                   "hideZeros": false,
@@ -136,7 +139,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -199,7 +202,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "smooth",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -251,7 +254,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -314,7 +317,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "linear",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -366,7 +369,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -429,7 +432,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "linear",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -465,10 +468,13 @@
               },
               "options": {
                 "legend": {
-                  "calcs": [],
-                  "displayMode": "list",
+                  "calcs": [
+                    "min",
+                    "max"
+                  ],
+                  "displayMode": "table",
                   "placement": "bottom",
-                  "showLegend": false
+                  "showLegend": true
                 },
                 "tooltip": {
                   "hideZeros": false,
@@ -477,7 +483,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -540,7 +546,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "linear",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -591,7 +597,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -654,7 +660,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "linear",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -705,7 +711,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       }

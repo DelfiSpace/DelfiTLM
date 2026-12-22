@@ -88,7 +88,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "smooth",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -140,7 +140,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -162,7 +162,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"Payload\")\n  |> filter(fn: (r) => r[\"_field\"] == \"RD.I_ZpXp\" or r[\"_field\"] == \"RD.I_ZpXm\" or r[\"_field\"] == \"RD.I_ZmYp\" or r[\"_field\"] == \"RD.I_ZmYm\")\n  |> filter(fn: (r) => r[\"status\"] == \"Valid\")\n  |> group(columns: [\"_field\"], mode:\"by\")  \n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"mean\")"
+                        "query": "from(bucket: \"delfi_c3\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"Payload\")\n  |> filter(fn: (r) => r[\"_field\"] == \"RD.I_ZpXp\" or r[\"_field\"] == \"RD.I_ZpXm\" or r[\"_field\"] == \"RD.I_ZmYp\" or r[\"_field\"] == \"RD.I_ZmYm\")\n  |> filter(fn: (r) => r[\"status\"] == \"Valid\")\n  |> group(columns: [\"_field\"], mode:\"by\")  \n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: float(v: r._value) * 0.000001 }))\n  |> yield(name: \"mean\")\n  "
                       },
                       "version": "v0"
                     },
@@ -203,7 +203,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "smooth",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -255,7 +255,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -318,7 +318,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "smooth",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -348,7 +348,8 @@
                         "value": 80
                       }
                     ]
-                  }
+                  },
+                  "unit": "celsius"
                 },
                 "overrides": []
               },
@@ -369,7 +370,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -432,7 +433,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "smooth",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -512,7 +513,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -575,7 +576,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "smooth",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -605,7 +606,8 @@
                         "value": 80
                       }
                     ]
-                  }
+                  },
+                  "unit": "celsius"
                 },
                 "overrides": []
               },
@@ -626,7 +628,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -689,7 +691,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "smooth",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -741,7 +743,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       },
@@ -804,7 +806,7 @@
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
+                    "insertNulls": 900000,
                     "lineInterpolation": "linear",
                     "lineWidth": 1,
                     "pointSize": 5,
@@ -856,7 +858,7 @@
                 }
               }
             },
-            "version": "13.3.2"
+            "version": "13.4.1"
           }
         }
       }
