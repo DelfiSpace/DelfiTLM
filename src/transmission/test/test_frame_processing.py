@@ -184,6 +184,17 @@ class TestFramesProcessing(TestCase):
 
 
     @patch('transmission.processing.save_raw_data.store_frame_to_influxdb')
+    def test_duplicate_frames_are_not_invalid(self, mock_store_frame_to_influxdb):
+        # recognised by a parser (satellite known) but already in influxdb, so not stored again
+        mock_store_frame_to_influxdb.return_value = (False, 'delfi_pq')
+
+        process_uplink_and_downlink()
+
+        # duplicates are processed, but not marked invalid
+        self.assertEqual(len(Downlink.objects.filter(processed=True, invalid=False)), 3)
+        self.assertEqual(len(Uplink.objects.filter(processed=True, invalid=False)), 3)
+
+    @patch('transmission.processing.save_raw_data.store_frame_to_influxdb')
     def test_delete_processed_frames_without_permissions(self, mock_store_frame_to_influxdb):
         unauthorized_user = Member.objects.create_user(username='unauthorized_user', email='unauthorized_user@email.com')
         unauthorized_user.set_password('delfispace4242')

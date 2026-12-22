@@ -50,11 +50,16 @@ services:
 
     pgadmin:
         container_name: pgadmin4_container
-        image: dpage/pgadmin4:9.19
+        image: dpage/pgadmin4:9.20
         restart: always
         environment:
             - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL:-admin@admin.com}
             - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD:-admin}
+            - PGADMIN_CONFIG_AUTHENTICATION_SOURCES=['webserver','internal']
+            - PGADMIN_CONFIG_WEBSERVER_AUTO_CREATE_USER=True
+            - PGADMIN_CONFIG_WEBSERVER_REMOTE_USER='X-Forwarded-User'
+            - PGADMIN_CONFIG_WEBSERVER_REMOTE_USER_FROM_HEADER=True
+            - PGADMIN_CONFIG_WEBSERVER_TRUSTED_PROXIES=['172.18.0.0/16', '::ffff:172.18.0.0/112']
         depends_on:
             - "db"
         volumes:
@@ -67,7 +72,7 @@ services:
 
 
     crowdsec:
-        image: crowdsecurity/crowdsec:v1.8.2
+        image: crowdsecurity/crowdsec:v1.8.3
         restart: always
         ports:
             - "8080:8080"

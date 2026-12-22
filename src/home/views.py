@@ -1,5 +1,5 @@
 """API request handling. Map requests to the corresponding HTMLs."""
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import traceback
@@ -25,11 +25,11 @@ def get_tle(norad_id: str):
     else:
         tles = {}
 
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)  # naive UTC, like the stored timestamps
 
     if norad_id in tles and "timestamp" in tles[norad_id]:
         last_timestamp = datetime.strptime(tles[norad_id]["timestamp"], TIME_FORMAT)
-        if (now - last_timestamp).seconds < 6 * 3600:  # update every 6 hours
+        if (now - last_timestamp).total_seconds() < 6 * 3600:  # update every 6 hours
             return tles[norad_id]['tle']
 
     try:
@@ -44,9 +44,9 @@ def get_tle(norad_id: str):
 
     except Exception as _:
         # something went wrong retrieving TLEs
-        # use the old ones, even if outdated
+        # use the old ones, even if outdated (None if there are none yet)
         logger.error("Error retrieving TLEs\n%s", traceback.format_exc())
-        return tles[norad_id]['tle']
+        return tles.get(norad_id, {}).get('tle')
 
     return None
 
@@ -80,6 +80,8 @@ def get_satellite_location_now(norad_id: str) -> dict:
 def get_next_pass_over_delft(request, norad_id: str):
     """Calculate next passes over Delft in the following 24 hours."""
     tle = get_tle(norad_id)
+    if tle is None:
+        return JsonResponse({"satellite": None, "passes": []})
     time_scale = load.timescale()
     satellite = EarthSatellite(tle[1], tle[2], tle[0], time_scale)
 
