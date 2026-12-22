@@ -5,7 +5,7 @@ satellites = [
     (None, '-'),
     ('delfi_pq', 'Delfi-PQ'),
     ('delfi_c3', 'Delfi-C3'),
-    ('delfi_next', 'Delfi-Next'),
+    ('delfi_n3xt', 'Delfi-N3xt'),
     ('da_vinci', 'Da-Vinci-Satellite'),
 ]
 

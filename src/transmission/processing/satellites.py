@@ -8,7 +8,7 @@ SATELLITES = {
         "status": "Decayed",
         "launch": "2022-01-13T18:00:00.000Z",
     },
-    "delfi_next": {
+    "delfi_n3xt": {
         "norad_id": '39428',
         "status": "Non Operational",
         "launch": "2013-11-21T18:00:00.000Z",
