@@ -41,7 +41,7 @@ django==6.1.4
     #   django-filter
     #   djangorestframework
     #   djecrety
-django-axes==9.1.0
+django-axes==9.1.1
     # via -r requirements.in
 django-bootstrap5==26.4
     # via -r requirements.in
