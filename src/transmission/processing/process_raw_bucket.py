@@ -77,8 +77,10 @@ def process_retrieved_frames(parsers: SatParsers, db: influxdb_api, satellite: s
 
 
 def process_raw_bucket(satellite: str, link: str = None, all_frames: bool = False, failed: bool = False):
-    """Bucket processing or reprocessing task."""
-    # pylint: disable=unused-argument  # all_frames, failed: reprocessing options not implemented yet (#304)
+    """Bucket processing or reprocessing task.
+    all_frames: decode every raw frame of the satellite again (e.g. after an XTCE fix).
+    failed: decode again only the raw frames that are marked invalid.
+    Reprocessing marks the selected raw frames as not processed; the loop below then decodes them."""
     # if link is None process both uplink and downlink, otherwise process only specified link
 
     total_processed_frames = 0
@@ -87,7 +89,10 @@ def process_raw_bucket(satellite: str, link: str = None, all_frames: bool = Fals
     parsers = SatParsers()
     db = influxdb_api()
 
-    # TODO handle reprocessing failed frames
+    if all_frames or failed:
+        for frame_link in ([link] if link in ["uplink", "downlink"] else ["uplink", "downlink"]):
+            count = db.mark_raw_frames_for_reprocessing(satellite, frame_link, only_invalid=not all_frames)
+            logger.info("%s %s: %d raw frames marked for reprocessing", satellite, frame_link, count)
 
     # once the last frame has been processed, maintain the task active for
     # at least 10 seconds while looking for more frames to process
