@@ -1,5 +1,5 @@
 """Methods for saving raw data frames and retrieving the influxdb API."""
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from influxdb_client import InfluxDBClient
 from influxdb_client.client.write_api import SYNCHRONOUS
 from influxdb_client.rest import ApiException
@@ -7,6 +7,15 @@ from django.conf import settings
 
 RAW_MEASUREMENT = "_raw"
 DATETIME_FORMAT_STRING = "%Y-%m-%dT%H:%M:%S.%fZ"
+
+
+def _as_utc(timestamp: datetime) -> datetime:
+    """Return the timestamp as a timezone-aware UTC datetime (naive timestamps are taken as UTC),
+    so times from the request and from InfluxDB can be compared."""
+    if timestamp.tzinfo is None:
+        return timestamp.replace(tzinfo=timezone.utc)
+    return timestamp.astimezone(timezone.utc)
+
 
 class influxdb_api:  # pylint: disable=invalid-name
     """Class interfcing with InfluxDB"""
@@ -116,21 +125,32 @@ class influxdb_api:  # pylint: disable=invalid-name
         """Write frame to corresponding satellite table (if not already stored).
         Returns True if the frame was stored and False otherwise (if the frame is already stored).
         A frame counts as already stored if the same frame exists within +/- window seconds.
+        If a different frame is already stored at exactly the same timestamp, the timestamp is
+        shifted by 1 microsecond until it is free: InfluxDB identifies a point by its measurement,
+        tags and time, so writing it unchanged would overwrite the other frame.
         Also store the frame with processed = False."""
 
         time_range_start = (timestamp - timedelta(seconds=window)).strftime(DATETIME_FORMAT_STRING)
         time_range_stop = (timestamp + timedelta(seconds=window)).strftime(DATETIME_FORMAT_STRING)
 
-        # check if frame already exists
+        # all frames stored around this time (usually only a few)
         query = f'''from(bucket: "{satellite}")
             |> range(start: {time_range_start}, stop: {time_range_stop})
             |> filter(fn: (r) => r._measurement == "{RAW_MEASUREMENT}")
-            |> filter(fn: (r) => r["_field"] == "frame" and r["_value"] == "{tlm["frame"]}")
+            |> filter(fn: (r) => r["_field"] == "frame")
             '''
+        records = [record for table in self._get_query_api().query(query=query, org=link)
+                   for record in table.records]
 
         # store frame only if not stored already
-        if len(self._get_query_api().query(query=query, org=link)) != 0:
+        if any(record.get_value() == tlm["frame"] for record in records):
             return False
+
+        # make the timestamp unique: shift by 1 microsecond while another frame uses it
+        used_times = {_as_utc(record.get_time()) for record in records}
+        timestamp = _as_utc(timestamp)
+        while timestamp in used_times:
+            timestamp += timedelta(microseconds=1)
 
         tlm["processed"] = False
         tlm["invalid"] = False
