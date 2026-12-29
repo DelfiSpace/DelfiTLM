@@ -194,6 +194,32 @@ class TestFramesProcessing(TestCase):
         self.assertEqual(len(Downlink.objects.filter(processed=True, invalid=False)), 3)
         self.assertEqual(len(Uplink.objects.filter(processed=True, invalid=False)), 3)
 
+    @patch('transmission.processing.save_raw_data.time.sleep')
+    @patch('transmission.processing.save_raw_data.store_frame_to_influxdb')
+    def test_reprocessing_retries_each_invalid_frame_once(self, mock_store_frame_to_influxdb, _):
+        Downlink.objects.update(processed=True, invalid=True)
+        Uplink.objects.update(processed=True, invalid=True)
+        mock_store_frame_to_influxdb.return_value = (False, None)
+
+        process_uplink_and_downlink(invalid_frames=True)
+
+        # 3 downlink + 3 uplink frames, each tried exactly once, and still invalid
+        self.assertEqual(mock_store_frame_to_influxdb.call_count, 6)
+        self.assertEqual(len(Downlink.objects.filter(processed=True, invalid=True)), 3)
+        self.assertEqual(len(Uplink.objects.filter(processed=True, invalid=True)), 3)
+
+    @patch('transmission.processing.save_raw_data.time.sleep')
+    @patch('transmission.processing.save_raw_data.store_frame_to_influxdb')
+    def test_reprocessing_makes_decodable_frames_valid(self, mock_store_frame_to_influxdb, _):
+        Downlink.objects.update(processed=True, invalid=True)
+        Uplink.objects.update(processed=True, invalid=True)
+        mock_store_frame_to_influxdb.return_value = (True, 'delfi_pq')
+
+        process_uplink_and_downlink(invalid_frames=True)
+
+        self.assertEqual(len(Downlink.objects.filter(processed=True, invalid=False)), 3)
+        self.assertEqual(len(Uplink.objects.filter(processed=True, invalid=False)), 3)
+
     @patch('transmission.processing.save_raw_data.store_frame_to_influxdb')
     def test_delete_processed_frames_without_permissions(self, mock_store_frame_to_influxdb):
         unauthorized_user = Member.objects.create_user(username='unauthorized_user', email='unauthorized_user@email.com')

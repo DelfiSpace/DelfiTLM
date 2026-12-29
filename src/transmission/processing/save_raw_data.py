@@ -129,13 +129,20 @@ def process_uplink_and_downlink(invalid_frames: bool = False, callback = None):
     """Process all processed uplink and downlink frames,
     i.e. move them to the influxdb raw satellite data bucket.
     if invalid_frames is false, only new frames are processed. If 
-    invalid_frames is true, only frames already marked as invalid 
-    will be processed."""
+    invalid_frames is true, the frames already marked as invalid are
+    retried once (together with any new frames)."""
 
     iterations = 0
 
     parsers = SatParsers()
     db = influxdb_api()
+
+    if invalid_frames:
+        # retry the frames marked invalid: mark them as not processed, so the loop below tries each
+        # of them once (fetching the 100 oldest invalid frames in every round never reached the
+        # others when those stayed invalid)
+        Downlink.objects.filter(processed=True, invalid=True).update(processed=False)
+        Uplink.objects.filter(processed=True, invalid=True).update(processed=False)
 
     # list the satellites whose frames have been processed:
     # ths allows to later start their processing task
@@ -146,15 +153,9 @@ def process_uplink_and_downlink(invalid_frames: bool = False, callback = None):
     while iterations < 50:
         total_processed_frames = 0
 
-        if not invalid_frames:
-            # set a maximum length to the results to ensure responsive data processing
-            downlink_frames = Downlink.objects.all().filter(processed=False).order_by("timestamp")[:100]
-            uplink_frames = Uplink.objects.all().filter(processed=False).order_by("timestamp")[:100]
-        else:
-            # set a maximum length to the results to ensure responsive data processing
-            downlink_frames = (Downlink.objects.all().filter(processed=True).filter(invalid=True)
-                               .order_by("timestamp")[:100])
-            uplink_frames = Uplink.objects.all().filter(processed=True).filter(invalid=True).order_by("timestamp")[:100]
+        # set a maximum length to the results to ensure responsive data processing
+        downlink_frames = Downlink.objects.all().filter(processed=False).order_by("timestamp")[:100]
+        uplink_frames = Uplink.objects.all().filter(processed=False).order_by("timestamp")[:100]
 
         downlink_frames_count = process_frames(parsers, db, downlink_frames, "downlink", satellites_list)
         uplink_frames_count = process_frames(parsers, db, uplink_frames, "uplink", satellites_list)
