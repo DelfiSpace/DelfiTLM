@@ -41,7 +41,7 @@ def add_dummy_tlm_raw_data(satellite, input_file):
             tlm = {
                 "frame": frame["frame"].upper(),
                 "user": frame["observer"],
-                "application": frame.get("app_source", "satnogs"),
+                "application": "satnogs",
             }
             stored = db.save_raw_frame(satellite, "downlink", timestamp, tlm)
             if stored:
