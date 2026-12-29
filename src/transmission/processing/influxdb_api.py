@@ -179,6 +179,34 @@ class influxdb_api:  # pylint: disable=invalid-name
         self._get_write_api().write(satellite, link, db_fields)
 
 
+    def mark_raw_frames_for_reprocessing(self, satellite: str, link: str, only_invalid: bool = False) -> int:
+        """Mark raw frames as not processed (and not invalid), so the bucket processing decodes them again.
+        With only_invalid, only the frames currently marked invalid are selected.
+        Returns the number of frames marked."""
+        query = f'''from(bucket: "{satellite}")
+            |> range(start: 0, stop: now())
+            |> filter(fn: (r) => r._measurement == "{RAW_MEASUREMENT}" and r._field == "invalid")'''
+        if only_invalid:
+            query += '\n            |> filter(fn: (r) => r._value == true)'
+
+        points = []
+        for table in self._get_query_api().query(query=query, org=link):
+            for record in table.records:
+                tags = {key: record.values.get(key) for key in ("user", "application")
+                        if record.values.get(key) is not None}
+                points.append({
+                    "measurement": RAW_MEASUREMENT,
+                    "time": record.get_time(),
+                    "tags": tags,
+                    "fields": {"processed": False, "invalid": False}
+                })
+
+        for i in range(0, len(points), 5000):
+            self._get_write_api().write(satellite, link, points[i:i + 5000])
+
+        return len(points)
+
+
     def update_raw_frame(self, satellite: str, link: str, timestamp: datetime, tlm: dict,
                          frame: str = None, user: str = None) -> bool:
         """Updates frame in corresponding satellite table (if already stored).
