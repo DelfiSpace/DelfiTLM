@@ -1,4 +1,4 @@
-APScheduler>=3.11.0
+APScheduler>=3.11.4
     # scheduler used to run processing tasks
 channels>=4.2.2
     # WebSocket framework for Django

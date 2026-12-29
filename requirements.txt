@@ -8,7 +8,7 @@ annotated-types==0.8.0
     # via pydantic
 anyio==4.15.1
     # via httpx
-apscheduler==3.11.3
+apscheduler==3.11.4
     # via -r requirements.in
 asgiref==3.12.1
     # via
