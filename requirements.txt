@@ -160,7 +160,7 @@ spacetrack==1.4.0
     # via satellitetle
 sqlparse==0.6.1
     # via django
-tables==3.11.1
+tables==3.12.0
     # via -r requirements.in
 threadpoolctl==3.8.0
     # via blosc2
