@@ -1,6 +1,6 @@
 coverage>=7.18.0
     # verify the unit test coverage
-autopep8>=2.3.2
+autopep8>=2.4.0
     # automatically format source code
 pylint-django>=2.6.1
     # Django-specific code linter

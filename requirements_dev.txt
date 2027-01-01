@@ -6,7 +6,7 @@
 #
 astroid==4.3.4
     # via pylint
-autopep8==2.3.2
+autopep8==2.4.0
     # via -r requirements_dev.in
 coverage==7.18.0
     # via -r requirements_dev.in
